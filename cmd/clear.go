@@ -27,7 +27,7 @@ var clrCommand = &cobra.Command{
 
 		if ingests || transfers || all {
 			var err error
-			client, err = amatica.NewAMClient(config, 20)
+			amClient, err = amatica.NewAMClient(config, 20)
 			if err != nil {
 				panic(err)
 			}
@@ -35,19 +35,20 @@ var clrCommand = &cobra.Command{
 
 		if transfers {
 			fmt.Println("Clearing completed transfers")
-			completedTransfers, err := client.GetCompletedTransfers()
+			completedTransfers, err := amClient.GetCompletedTransfers()
 			if err != nil {
 				panic(err)
 			}
 
-			completedTransfersMap, err := client.GetCompletedTransfersMap(completedTransfers)
+			completedTransfersMap, err := amClient.GetCompletedTransfersMap(completedTransfers)
 			if err != nil {
 				panic(err)
 			}
 
 			for k, v := range completedTransfersMap {
 				fmt.Printf("clearing %s: %s\n", k, v.Name)
-				if err := client.DeleteTransfer(v.UUID); err != nil {
+				_, err := amClient.DeleteTransfer(v.UUID)
+				if err != nil {
 					panic(err)
 				}
 				fmt.Printf("%s: %s cleared\n", k, v.Name)
@@ -55,19 +56,20 @@ var clrCommand = &cobra.Command{
 		}
 
 		if ingests {
-			completedIngests, err := client.GetCompletedIngests()
+			completedIngests, err := amClient.GetCompletedIngests()
 			if err != nil {
 				panic(err)
 			}
 
-			completedIngestsMap, err := client.GetCompletedIngestsMap(completedIngests)
+			completedIngestsMap, err := amClient.GetCompletedIngestsMap(completedIngests)
 			if err != nil {
 				panic(err)
 			}
 
 			for k, v := range completedIngestsMap {
 				fmt.Printf("clearing %s: %s\n", k, v.Name)
-				if err := client.DeleteIngest(v.UUID); err != nil {
+				_, err := amClient.DeleteIngest(v.UUID)
+				if err != nil {
 					panic(err)
 				}
 				fmt.Printf("%s: %s cleared\n", k, v.Name)

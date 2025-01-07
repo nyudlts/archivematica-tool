@@ -5,11 +5,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const version = "1.0.0"
+const version = "0.2.0"
 
 var (
-	config string
-	client *amatica.AMClient
+	config   string
+	amClient *amatica.AMClient
 )
 
 var rootCmd = &cobra.Command{
@@ -19,4 +19,12 @@ var rootCmd = &cobra.Command{
 
 func Execute() {
 	rootCmd.Execute()
+}
+
+func getClient() (*amatica.AMClient, error) {
+	client, err := amatica.NewAMClient(config, 20)
+	if err != nil {
+		return nil, err
+	}
+	return client, nil
 }

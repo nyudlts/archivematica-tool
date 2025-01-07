@@ -33,14 +33,14 @@ var removeCmd = &cobra.Command{
 	Use: "remove",
 	Run: func(cmd *cobra.Command, args []string) {
 		var err error
-		client, err = amatica.NewAMClient(config, 20)
+		amClient, err = amatica.NewAMClient(config, 20)
 		if err != nil {
 			panic(err)
 		}
 
 		setPointers()
 
-		packs, err := client.FilterPackages(typePtr, statusPtr, pathPtr)
+		packs, err := amClient.FilterPackages(typePtr, statusPtr, pathPtr)
 		if err != nil {
 			panic(err)
 		}
@@ -79,15 +79,15 @@ func requestDeletion(packageUUID uuid.UUID) error {
 
 	fmt.Printf("Requesting deletion for `%s`\n", packageUUID)
 
-	pack, err := client.GetPackage(packageUUID)
+	pack, err := amClient.GetPackage(packageUUID)
 	if err != nil {
 		return err
 	}
 
 	dr := amatica.DeletionRequest{}
 	dr.EventReason = "Transferred to R*"
-	dr.UserEmail = client.SSUserEmail
-	dr.UserID = client.SSUserID
+	dr.UserEmail = amClient.SSUserEmail
+	dr.UserID = amClient.SSUserID
 	pipelineUUID, err := pack.GetPipelineUUID()
 	if err != nil {
 		return err
@@ -100,7 +100,7 @@ func requestDeletion(packageUUID uuid.UUID) error {
 	}
 
 	if !test {
-		msg, err := client.RequestPackageDeletion(pack.UUID, string(drBytes))
+		msg, err := amClient.RequestPackageDeletion(pack.UUID, string(drBytes))
 		if err != nil {
 			return err
 		}

@@ -1,12 +1,12 @@
 github.com/cpuguy83/go-md2man/v2 v2.0.3/go.mod h1:tgQtvFlXSQOSOSIRvRPT7W67SCa46tRHOmNcaadrF8o=
-github.com/google/uuid v1.3.1 h1:KjJaJ9iWZ3jOFZIf1Lqf4laDRCasjl0BCmnEGxkdLb4=
-github.com/google/uuid v1.3.1/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/nyudlts/bytemath v0.0.0-20240402225830-6a01d2be0bdb h1:mKk3wZMzvSqrt4FbeVQczmtNkLOyWtfEhLLRZufdWDo=
 github.com/nyudlts/bytemath v0.0.0-20240402225830-6a01d2be0bdb/go.mod h1:NS8NN4L8KbjQdRvexw/gExZRkfqrT8oGCkVnPo/Q7mk=
-github.com/nyudlts/go-archivematica v0.0.0-20240307183813-492f6908e105 h1:a1yk2BlcPD+5wM8d9KxxqFR5SW7FhAy10uwJCGYMBBQ=
-github.com/nyudlts/go-archivematica v0.0.0-20240307183813-492f6908e105/go.mod h1:44IvAwlfD2Xsti1p8DF+TEQC9UW9VbeltE7cug/eNdo=
+github.com/nyudlts/go-archivematica v0.0.0-20250102163229-4d4e9b4a4cf2 h1:bF+MBamQFJ/II0ZWJxup6fnso9kB9X2LCEcuKdgxKww=
+github.com/nyudlts/go-archivematica v0.0.0-20250102163229-4d4e9b4a4cf2/go.mod h1:M1aESFg0iNrWONj5LNCONs+0Tm46GLramIiq8PeuPfQ=
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
 github.com/spf13/cobra v1.8.0 h1:7aJaZx1B85qltLMc546zn58BxxfZdR/W22ej9CFoEf0=
 github.com/spf13/cobra v1.8.0/go.mod h1:WXLWApfZ71AjXPya3WOlMsY9yMs7YeiHhFVlvLyhcho=

@@ -8,6 +8,7 @@ import (
 )
 
 func init() {
+	infoCmd.Flags().StringVar(&config, "config", "", "")
 	rootCmd.AddCommand(infoCmd)
 }
 
@@ -15,11 +16,19 @@ var infoCmd = &cobra.Command{
 	Use: "info",
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("am-tool v%s\n", version)
-		bi, ok := debug.ReadBuildInfo()
+		var err error
+		amClient, err = getClient()
+		if err != nil {
+			panic(err)
+		}
+
+		fmt.Printf("go-archivematica: %s\n", amClient.GetVersion())
+
+		buildInfo, ok := debug.ReadBuildInfo()
 		if !ok {
 			panic(fmt.Errorf("unable to read build info"))
 		}
 		fmt.Println("\nBuild Info\n==========")
-		fmt.Println(bi)
+		fmt.Println(buildInfo)
 	},
 }

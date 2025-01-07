@@ -20,14 +20,14 @@ var searchCmd = &cobra.Command{
 	Use: "search",
 	Run: func(cmd *cobra.Command, args []string) {
 		var err error
-		client, err = amatica.NewAMClient(config, 20)
+		amClient, err = amatica.NewAMClient(config, 20)
 		if err != nil {
 			panic(err)
 		}
 
 		setPointers()
 
-		packs, err := client.FilterPackages(typePtr, statusPtr, pathPtr)
+		packs, err := amClient.FilterPackages(typePtr, statusPtr, pathPtr)
 		if err != nil {
 			panic(err)
 		}

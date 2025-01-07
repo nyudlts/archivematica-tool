@@ -7,3 +7,4 @@ amtool.exe
 aip-file*
 lab/*
 *.log
+.vscode/*
