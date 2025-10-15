@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"fmt"
 
 	amatica "github.com/nyudlts/go-archivematica"
@@ -26,24 +25,27 @@ var searchCmd = &cobra.Command{
 		}
 
 		setPointers()
+		printPointers()
 
-		packs, err := client.FilterPackages(typePtr, statusPtr, pathPtr)
-		if err != nil {
-			panic(err)
-		}
+		packs, _ := client.FilterPackages(typePtr, statusPtr, pathPtr)
 
-		if len(packs) > 0 {
+		fmt.Println(len(packs))
 
-			for i, pack := range packs {
-				b, err := json.Marshal(pack)
-				if err != nil {
-					panic(err)
+		/*
+
+			if len(packs) > 0 {
+
+				for i, pack := range packs {
+					b, err := json.Marshal(pack)
+					if err != nil {
+						panic(err)
+					}
+
+					fmt.Printf("%d.  %s\n\n", i+1, string(b))
 				}
-
-				fmt.Printf("%d.  %s\n\n", i+1, string(b))
+			} else {
+				fmt.Println("No matching packages found")
 			}
-		} else {
-			fmt.Println("No matching packages found")
-		}
+		*/
 	},
 }

@@ -75,6 +75,12 @@ func setPointers() {
 	}
 }
 
+func printPointers() {
+	fmt.Printf("typePtr: %v\n", typePtr)
+	fmt.Printf("statusPtr: %v\n", statusPtr)
+	fmt.Printf("pathPtr: %v\n", pathPtr)
+}
+
 func requestDeletion(packageUUID uuid.UUID) error {
 
 	fmt.Printf("Requesting deletion for `%s`\n", packageUUID)
